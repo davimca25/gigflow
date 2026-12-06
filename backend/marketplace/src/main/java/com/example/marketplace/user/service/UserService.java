@@ -5,6 +5,8 @@ import com.example.marketplace.user.domain.User;
 import com.example.marketplace.user.dto.CreateUserRequest;
 import com.example.marketplace.user.dto.UpdateUserRequest;
 import com.example.marketplace.user.dto.UserResponse;
+import com.example.marketplace.user.exception.EmailAlreadyInUseException;
+import com.example.marketplace.user.exception.UserNotFoundException;
 import com.example.marketplace.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -28,7 +30,7 @@ public class UserService {
         String email = createUserRequest.email().trim().toLowerCase();
 
         if (userRepository.findByEmail(email).isPresent()) {
-            throw new RuntimeException("Email already in use");
+            throw new EmailAlreadyInUseException("Email already in use");
         }
 
         User user = new User();
@@ -48,7 +50,7 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserResponse findById(UUID id) {
         User userFound = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found " + id));
+                .orElseThrow(() -> new UserNotFoundException("User not found " + id));
 
         return UserResponse.from(userFound);
     }
@@ -61,7 +63,7 @@ public class UserService {
     @Transactional
     public UserResponse updateName(UUID id, UpdateUserRequest request) {
         User userFound = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found " + id));
+                .orElseThrow(() -> new UserNotFoundException("User not found " + id));
 
         userFound.setName(request.name().trim());
         userFound.setUpdatedAt(LocalDateTime.now());
@@ -72,7 +74,7 @@ public class UserService {
     @Transactional
     public void deactivate(UUID id) {
         User userFound = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found " + id));
+                .orElseThrow(() -> new UserNotFoundException("User not found " + id));
 
         userFound.setActive(false);
         userFound.setUpdatedAt(LocalDateTime.now());
