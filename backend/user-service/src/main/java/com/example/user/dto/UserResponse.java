@@ -1,7 +1,7 @@
-package com.example.marketplace.user.dto;
+package com.example.user.dto;
 
-import com.example.marketplace.user.domain.Role;
-import com.example.marketplace.user.domain.User;
+import com.example.user.domain.Role;
+import com.example.user.domain.User;
 
 import java.time.LocalDateTime;
 import java.util.Set;

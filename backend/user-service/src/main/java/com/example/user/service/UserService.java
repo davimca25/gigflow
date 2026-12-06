@@ -1,13 +1,13 @@
-package com.example.marketplace.user.service;
+package com.example.user.service;
 
-import com.example.marketplace.user.domain.Role;
-import com.example.marketplace.user.domain.User;
-import com.example.marketplace.user.dto.CreateUserRequest;
-import com.example.marketplace.user.dto.UpdateUserRequest;
-import com.example.marketplace.user.dto.UserResponse;
-import com.example.marketplace.user.exception.EmailAlreadyInUseException;
-import com.example.marketplace.user.exception.UserNotFoundException;
-import com.example.marketplace.user.repository.UserRepository;
+import com.example.user.domain.Role;
+import com.example.user.domain.User;
+import com.example.user.dto.CreateUserRequest;
+import com.example.user.dto.UpdateUserRequest;
+import com.example.user.dto.UserResponse;
+import com.example.user.exception.EmailAlreadyInUseException;
+import com.example.user.exception.UserNotFoundException;
+import com.example.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -1,4 +1,4 @@
-package com.example.marketplace.user.domain;
+package com.example.user.domain;
 
 import jakarta.persistence.*;
 import lombok.Getter;

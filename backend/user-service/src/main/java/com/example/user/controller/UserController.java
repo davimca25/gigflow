@@ -1,9 +1,9 @@
-package com.example.marketplace.user.controller;
+package com.example.user.controller;
 
-import com.example.marketplace.user.dto.CreateUserRequest;
-import com.example.marketplace.user.dto.UpdateUserRequest;
-import com.example.marketplace.user.dto.UserResponse;
-import com.example.marketplace.user.service.UserService;
+import com.example.user.dto.CreateUserRequest;
+import com.example.user.dto.UpdateUserRequest;
+import com.example.user.dto.UserResponse;
+import com.example.user.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

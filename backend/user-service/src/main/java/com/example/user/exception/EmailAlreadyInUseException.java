@@ -1,4 +1,4 @@
-package com.example.marketplace.user.exception;
+package com.example.user.exception;
 
 public class EmailAlreadyInUseException extends RuntimeException {
     public EmailAlreadyInUseException(String message) {

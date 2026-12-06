@@ -1,4 +1,4 @@
-package com.example.marketplace.user.dto;
+package com.example.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
