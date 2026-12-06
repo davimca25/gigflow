@@ -3,15 +3,17 @@ package com.example.marketplace.user.service;
 import com.example.marketplace.user.domain.Role;
 import com.example.marketplace.user.domain.User;
 import com.example.marketplace.user.dto.CreateUserRequest;
+import com.example.marketplace.user.dto.UpdateUserRequest;
 import com.example.marketplace.user.dto.UserResponse;
 import com.example.marketplace.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -51,15 +53,28 @@ public class UserService {
         return UserResponse.from(userFound);
     }
 
-    public List<UserResponse> findAll() {
-
+    @Transactional(readOnly = true)
+    public Page<UserResponse> findAll(Pageable pageable) {
+        return userRepository.findAll(pageable).map(UserResponse::from);
     }
 
-    public void updateName() {
+    @Transactional
+    public UserResponse updateName(UUID id, UpdateUserRequest request) {
+        User userFound = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found " + id));
 
+        userFound.setName(request.name().trim());
+        userFound.setUpdatedAt(LocalDateTime.now());
+
+        return UserResponse.from(userFound);
     }
 
-    public void deactivate() {
+    @Transactional
+    public void deactivate(UUID id) {
+        User userFound = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found " + id));
 
+        userFound.setActive(false);
+        userFound.setUpdatedAt(LocalDateTime.now());
     }
 }
