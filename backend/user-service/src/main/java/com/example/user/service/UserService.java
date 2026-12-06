@@ -15,7 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -39,8 +39,8 @@ public class UserService {
         user.setPasswordHash(passwordEncoder.encode(createUserRequest.password()));
         user.getRoles().add(Role.CLIENT);
         user.setActive(true);
-        user.setCreatedAt(LocalDateTime.now());
-        user.setUpdatedAt(LocalDateTime.now());
+        user.setCreatedAt(Instant.now());
+        user.setUpdatedAt(Instant.now());
 
         User savedUser = userRepository.save(user);
 
@@ -66,7 +66,7 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFoundException("User not found " + id));
 
         userFound.setName(request.name().trim());
-        userFound.setUpdatedAt(LocalDateTime.now());
+        userFound.setUpdatedAt(Instant.now());
 
         return UserResponse.from(userFound);
     }
@@ -77,6 +77,6 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFoundException("User not found " + id));
 
         userFound.setActive(false);
-        userFound.setUpdatedAt(LocalDateTime.now());
+        userFound.setUpdatedAt(Instant.now());
     }
 }

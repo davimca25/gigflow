@@ -1,0 +1,14 @@
+services:
+  postgres-user:
+    image: postgres:16.14-alpine
+    container_name: postgres_user_db
+    environment:
+      - POSTGRES_USER=${USER_DB_USER}
+      - POSTGRES_PASSWORD=${USER_DB_PASSWORD}
+      - POSTGRES_DB=${USER_DB_NAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_user:/var/lib/postgresql/data
+volumes:
+  pgdata_user:

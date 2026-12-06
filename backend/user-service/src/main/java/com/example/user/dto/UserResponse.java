@@ -3,7 +3,7 @@ package com.example.user.dto;
 import com.example.user.domain.Role;
 import com.example.user.domain.User;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
 
@@ -13,8 +13,8 @@ public record UserResponse(
         String email,
         Set<Role> role,
         boolean isActive,
-        LocalDateTime createdAt,
-        LocalDateTime updatedAt
+        Instant createdAt,
+        Instant updatedAt
 ) {
     public static UserResponse from(User user) {
         return new UserResponse(
