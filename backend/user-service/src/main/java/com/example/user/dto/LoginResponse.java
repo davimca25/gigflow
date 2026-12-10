@@ -1,4 +1,10 @@
 package com.example.user.dto;
 
-public class LoginResponse {
+public record LoginResponse(
+        String accessToken,
+        String tokenType
+) {
+    public static LoginResponse bearer(String accessToken) {
+        return new LoginResponse(accessToken, "Bearer");
+    }
 }
