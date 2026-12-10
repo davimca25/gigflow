@@ -47,7 +47,7 @@ public class JwtService {
     }
 
     public String extractUsername(String token) {
-        return decoteToken(token).getSubject();
+        return decodeToken(token).getSubject();
     }
 
 
