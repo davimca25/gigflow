@@ -1,4 +1,7 @@
 package com.example.catalog_service.category.dto;
 
-public record CategoryRequest() {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record CategoryRequest(@NotBlank @Size(max = 100) String name) {
 }
