@@ -1,4 +1,4 @@
-package com.example.catalog_service.category.dto;
+package com.example.catalog.category.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

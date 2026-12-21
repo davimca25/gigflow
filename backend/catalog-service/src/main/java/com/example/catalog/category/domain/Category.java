@@ -1,4 +1,4 @@
-package com.example.catalog_service.category.domain;
+package com.example.catalog.category.domain;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;

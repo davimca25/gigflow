@@ -1,4 +1,4 @@
-package com.example.catalog_service.category.exception;
+package com.example.catalog.category.exception;
 
 public class InvalidCategoryNameException extends RuntimeException {
     public InvalidCategoryNameException(String message) {

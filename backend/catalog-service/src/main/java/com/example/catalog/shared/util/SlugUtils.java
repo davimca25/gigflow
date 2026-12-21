@@ -1,4 +1,4 @@
-package com.example.catalog_service.shared.util;
+package com.example.catalog.shared.util;
 
 import java.text.Normalizer;
 

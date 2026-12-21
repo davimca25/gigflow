@@ -1,15 +1,14 @@
-package com.example.catalog_service.category.service;
+package com.example.catalog.category.service;
 
-import com.example.catalog_service.category.domain.Category;
-import com.example.catalog_service.category.dto.CategoryRequest;
-import com.example.catalog_service.category.dto.CategoryResponse;
-import com.example.catalog_service.category.exception.CategoryAlreadyExistsException;
-import com.example.catalog_service.category.exception.InvalidCategoryNameException;
-import com.example.catalog_service.category.repository.CategoryRepository;
-import com.example.catalog_service.shared.util.SlugUtils;
+import com.example.catalog.category.domain.Category;
+import com.example.catalog.category.dto.CategoryRequest;
+import com.example.catalog.category.dto.CategoryResponse;
+import com.example.catalog.category.exception.CategoryAlreadyExistsException;
+import com.example.catalog.category.exception.InvalidCategoryNameException;
+import com.example.catalog.category.repository.CategoryRepository;
+import com.example.catalog.shared.util.SlugUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

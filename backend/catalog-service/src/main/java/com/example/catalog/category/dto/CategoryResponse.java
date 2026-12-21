@@ -1,6 +1,6 @@
-package com.example.catalog_service.category.dto;
+package com.example.catalog.category.dto;
 
-import com.example.catalog_service.category.domain.Category;
+import com.example.catalog.category.domain.Category;
 
 import java.time.Instant;
 import java.util.UUID;

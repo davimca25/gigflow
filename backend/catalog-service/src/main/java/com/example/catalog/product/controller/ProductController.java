@@ -1,4 +1,4 @@
-package com.example.catalog_service.product.controller;
+package com.example.catalog.product.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
