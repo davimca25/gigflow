@@ -10,5 +10,19 @@ services:
       - "5433:5432"
     volumes:
       - pgdata_user:/var/lib/postgresql/data
+
+  postgres-catalog:
+    image: postgres:16.14-alpine
+    container_name: postgres_catalog_db
+    environment:
+      - POSTGRES_USER=${CATALOG_DB_USER}
+      - POSTGRES_PASSWORD=${CATALOG_DB_PASSWORD}
+      - POSTGRES_DB=${CATALOG_DB_NAME}
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_catalog:/var/lib/postgresql/data
+
 volumes:
   pgdata_user:
+  pgdata_catalog:
