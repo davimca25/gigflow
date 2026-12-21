@@ -9,6 +9,7 @@ import com.example.catalog_service.category.repository.CategoryRepository;
 import com.example.catalog_service.shared.util.SlugUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,7 +42,9 @@ public class CategoryService {
         }
     }
 
-    public void findAll() {
+    @Transactional(readOnly = true)
+    public List<CategoryResponse> findAll() {
+        return categoryRepository.findAllByOrderByNameAsc().stream().map(CategoryResponse::from).toList();
     }
 
     public void update() {
