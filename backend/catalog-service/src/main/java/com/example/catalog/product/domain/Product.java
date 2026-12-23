@@ -67,7 +67,8 @@ public class Product {
             String description,
             Category category,
             UUID supplierId,
-            BigDecimal startingPrice
+            BigDecimal startingPrice,
+            boolean exportsData
     ) {
         Product product = new Product();
         product.name = name;
@@ -76,6 +77,7 @@ public class Product {
         product.category = category;
         product.supplierId = supplierId;
         product.startingPrice = startingPrice;
+        product.exportsData = exportsData;
         product.status = ProductStatus.DRAFT;
         return product;
     }
